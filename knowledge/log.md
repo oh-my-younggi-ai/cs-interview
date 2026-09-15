@@ -1,5 +1,8 @@
 # CS Wiki 변경 로그
 
+## 2026-09-14
+* **정리**: [Socket](/network/socket.md) 신규 작성. 큰 토픽: 소켓과 네트워크 프로그래밍 (Sockets and Network Programming). IP, Port, Socket의 역할, TCP 서버의 `bind`, `listen`, `accept` 흐름, TCP와 UDP Socket의 차이를 정리.
+
 ## 2026-09-07
 * **정리**: [Port](/network/port.md), [TCP](/network/tcp.md), [UDP](/network/udp.md), [TCP와 UDP](/network/tcp-vs-udp.md) 신규 작성. 큰 토픽: 전송 계층 (Transport Layer). 호스트 내부 역다중화, TCP의 ACK와 재전송, UDP의 비연결형 데이터그램, 실시간성과 신뢰성의 선택 기준을 분리해 정리.
 

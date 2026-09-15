@@ -49,6 +49,7 @@ timestamp: 2026-09-07T00:00:00Z
 # 관련 개념
 
 - [Port](/network/port.md)
+- [Socket](/network/socket.md)
 - [TCP](/network/tcp.md)
 - [TCP와 UDP](/network/tcp-vs-udp.md)
 - [QUIC](/network/quic.md)

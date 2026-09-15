@@ -31,6 +31,8 @@
 
 ## 소켓과 네트워크 프로그래밍 (Sockets and Network Programming)
 
+* [Socket](/network/socket.md) - 애플리케이션이 운영체제의 네트워크 기능을 통해 TCP 또는 UDP 데이터를 송수신하도록 만드는 통신 endpoint 객체. (freq: high)
+
 ## 멀티캐스트, 애니캐스트, P2P (Multicast, Anycast, and Peer-to-Peer)
 
 ## 서비스 품질과 트래픽 공학 (Quality of Service and Traffic Engineering)

@@ -49,6 +49,7 @@ timestamp: 2026-09-07T00:00:00Z
 # 관련 개념
 
 - [Port](/network/port.md)
+- [Socket](/network/socket.md)
 - [UDP](/network/udp.md)
 - [TCP와 UDP](/network/tcp-vs-udp.md)
 - [3-way Handshake](/network/three-way-handshake.md)
