@@ -56,3 +56,4 @@ timestamp: 2026-09-06T00:00:00Z
 - [Mutex](/operating-systems/mutex.md)
 - [뮤텍스와 세마포어](/operating-systems/mutex-semaphore.md)
 - [생산자-소비자 문제](/operating-systems/producer-consumer.md)
+- [프로세스 동기화](/operating-systems/process-synchronization.md)

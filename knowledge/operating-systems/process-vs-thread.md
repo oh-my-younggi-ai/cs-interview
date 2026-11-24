@@ -82,6 +82,9 @@ timestamp: 2026-06-17T00:00:00Z
 # 관련 개념
 
 - [컨텍스트 스위치](/operating-systems/context-switch.md)
+- [멀티스레드 프로그래밍](/operating-systems/multithread-programming.md)
+- [Thread-safe](/operating-systems/thread-safety.md)
+- [프로세스 실행 정보: PCB와 PC](/operating-systems/process-execution-context.md)
 - [CPU 스케줄링](/operating-systems/cpu-scheduling.md)
 - [Race Condition](/operating-systems/race-condition.md)
 - [Mutex](/operating-systems/mutex.md)

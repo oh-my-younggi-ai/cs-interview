@@ -53,3 +53,6 @@ timestamp: 2026-09-06T00:00:00Z
 - [Mutex](/operating-systems/mutex.md)
 - [Semaphore](/operating-systems/semaphore.md)
 - [뮤텍스와 세마포어](/operating-systems/mutex-semaphore.md)
+- [프로세스 동기화](/operating-systems/process-synchronization.md)
+- [교착 상태](/operating-systems/deadlock.md)
+- [기아 상태](/operating-systems/starvation.md)
