@@ -26,6 +26,12 @@ timestamp: 2026-09-07T00:00:00Z
 - 중간 구간이 유실되면 이후 데이터가 도착해도 수신자는 같은 ACK를 반복할 수 있다. 송신자는 중복 ACK 또는 재전송 timeout으로 유실을 추정한다.
 - 송신자는 유실 구간을 재전송한다. **SACK(Selective Acknowledgment)** 옵션을 사용하면 수신자가 이미 받은 구간을 알려 주어 빈 구간을 더 정확히 전송할 수 있다.
 
+## 흐름 제어와 혼잡 제어
+
+- **흐름 제어**는 수신자의 버퍼와 처리 속도를 넘지 않도록 송신량을 조절한다. 수신자는 수신 윈도우로 현재 받을 수 있는 양을 알린다.
+- **혼잡 제어**는 네트워크 경로의 과부하를 줄이기 위해 송신량을 조절한다. 송신자는 유실이나 지연 증가를 혼잡 신호로 보고 전송량을 줄이거나 늘린다.
+- 흐름 제어는 수신자 보호, 혼잡 제어는 네트워크 경로 보호가 목적이다.
+
 ## 지연의 대가
 
 - 누락된 바이트가 복구될 때까지 뒤 데이터의 애플리케이션 전달이 지연될 수 있다. 이를 TCP의 Head-of-Line Blocking이라고 한다.
@@ -53,3 +59,5 @@ timestamp: 2026-09-07T00:00:00Z
 - [UDP](/network/udp.md)
 - [TCP와 UDP](/network/tcp-vs-udp.md)
 - [3-way Handshake](/network/three-way-handshake.md)
+- [4-way Handshake](/network/four-way-handshake.md)
+- [HTTP 1.0, 1.1, 2](/web/http-versions.md)

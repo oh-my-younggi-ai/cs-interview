@@ -68,8 +68,10 @@ TCP 서버는 `bind`로 Socket에 로컬 IP와 Port를 할당하고, `listen`으
 
 # 관련 개념
 
+- [웹 서버](/web/web-server.md)
 - [Port](/network/port.md)
 - [TCP](/network/tcp.md)
 - [UDP](/network/udp.md)
 - [TCP와 UDP](/network/tcp-vs-udp.md)
 - [3-way Handshake](/network/three-way-handshake.md)
+- [4-way Handshake](/network/four-way-handshake.md)
