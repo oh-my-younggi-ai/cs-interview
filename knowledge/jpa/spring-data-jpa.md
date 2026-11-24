@@ -14,10 +14,14 @@ Spring Data JPA는 [JPA](/jpa/jpa.md)를 한 번 더 추상화해, 인터페이�
 
 # 핵심 개념
 
+## 학습에서 확인한 구분
+
+Spring Data JPA는 모듈이고 JpaRepository는 그 모듈의 인터페이스다. 기본 save 구현은 새 엔티티 판단에 따라 persist 또는 merge를 호출한다. IDENTITY에서는 ID 확보를 위해 INSERT가 앞서 실행될 수 있다.
+
 - **Repository 인터페이스**: `JpaRepository<T, ID>`를 상속하면 `save`, `findById`, `findAll`, `delete` 등 기본 CRUD가 자동 제공된다. 구현 클래스를 직접 작성하지 않는다.
 - **쿼리 메서드**: 메서드 이름 규칙으로 쿼리 자동 생성. 예: `findByEmailAndStatus(...)` → 적절한 JPQL 생성.
 - **`@Query`**: 복잡한 쿼리는 JPQL/네이티브 SQL을 직접 명시.
-- 내부적으로는 결국 JPA/Hibernate의 `EntityManager`를 사용하므로, [영속성 컨텍스트](/jpa/persistence-context.md)·[더티 체킹](/jpa/dirty-checking.md)·[지연 로딩](/jpa/fetch-type.md) 동작은 동일하게 적용된다.
+- 내부적으로는 결국 JPA/Hibernate의 `EntityManager`를 사용하므로, [영속성 컨텍스트](/jpa/persistence-context.md), [더티 체킹](/jpa/dirty-checking.md), [지연 로딩](/jpa/fetch-type.md) 동작은 동일하게 적용된다.
 
 | 계층 | 역할 |
 |------|------|
@@ -37,7 +41,7 @@ Spring Data JPA는 [JPA](/jpa/jpa.md)를 한 번 더 추상화해, 인터페이�
 
 # 헷갈리는 점 / 함정
 
-- `JpaRepository.save()`가 항상 즉시 INSERT/UPDATE를 날리는 게 아니다 — [쓰기 지연](/jpa/write-behind.md)/[flush](/jpa/flush.md) 시점에 SQL이 나간다.
+- `JpaRepository.save()`가 항상 즉시 INSERT/UPDATE를 날리는 게 아니다 - [쓰기 지연](/jpa/write-behind.md)/[flush](/jpa/flush.md) 시점에 SQL이 나간다.
 - 영속 상태 엔티티는 필드만 바꿔도 [더티 체킹](/jpa/dirty-checking.md)으로 UPDATE 되므로 `save()` 호출이 없어도 변경이 반영된다.
 - 쿼리 메서드 이름이 길고 복잡해지면 `@Query`로 명시하는 게 가독성에 낫다.
 
@@ -48,3 +52,5 @@ Spring Data JPA는 [JPA](/jpa/jpa.md)를 한 번 더 추상화해, 인터페이�
 - [더티 체킹](/jpa/dirty-checking.md)
 - [ORM](/jpa/orm.md)
 - [트랜잭션 전파](/jpa/transaction-propagation.md)
+
+- [persist와 merge](/jpa/persist-merge.md)

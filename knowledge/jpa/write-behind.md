@@ -14,6 +14,10 @@ timestamp: 2026-06-18T10:00:00Z
 
 # 핵심 개념
 
+## 학습에서 확인한 구분
+
+SQL을 지연한다는 것이 여러 문장을 반드시 하나의 네트워크 배치로 전송한다는 뜻은 아니다. JDBC batching은 별도 조건과 설정에 달리며 IDENTITY 등은 INSERT를 앞당길 수 있다.
+
 - `persist()`를 호출하면 INSERT SQL이 즉시 나가지 않고 쓰기 지연 SQL 저장소에 쌓인다.
 - 트랜잭션 커밋 → flush 발생 → 모아둔 SQL을 DB에 전송 → 커밋.
 - **이점**:
@@ -33,7 +37,7 @@ commit()    → flush: INSERT A, INSERT B 전송 → DB commit
 - Q: 쓰기 지연의 이점은?
   - 포인트: SQL 배치 전송으로 성능 최적화 여지, 트랜잭션 단위 일관 처리.
 - Q: 쓰기 지연된 SQL은 언제 DB로 가나요?
-  - 포인트: [flush 시점](/jpa/flush.md) — 커밋, JPQL 실행 직전, `flush()` 직접 호출.
+  - 포인트: [flush 시점](/jpa/flush.md) - 커밋, JPQL 실행 직전, `flush()` 직접 호출.
 
 # 헷갈리는 점 / 함정
 
@@ -47,3 +51,5 @@ commit()    → flush: INSERT A, INSERT B 전송 → DB commit
 - [더티 체킹](/jpa/dirty-checking.md)
 - [1차 캐시](/jpa/first-level-cache.md)
 - [JPA](/jpa/jpa.md)
+
+- [IDENTITY와 SEQUENCE](/jpa/identity-sequence.md)

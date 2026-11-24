@@ -14,6 +14,10 @@ LazyInitializationException은 [지연 로딩(LAZY)](/jpa/fetch-type.md)으로 �
 
 # 핵심 개념
 
+## 학습에서 확인한 구분
+
+닫힌 컨텍스트의 미초기화 프록시에서 실제 데이터가 필요하면 예외가 발생한다. 이미 초기화한 데이터는 읽을 수 있다. 새 컨텍스트를 만드는 것만으로 기존 프록시가 자동 연결되지는 않는다.
+
 - 지연 로딩 프록시는 실제 데이터를 접근하는 순간 DB 쿼리를 날려 초기화된다.
 - 이 초기화에는 **살아있는 영속성 컨텍스트(트랜잭션)**가 필요하다.
 - 트랜잭션이 끝나 엔티티가 [준영속 상태](/jpa/entity-lifecycle.md)가 된 뒤 프록시에 접근하면 초기화할 수 없어 예외가 터진다.
@@ -31,7 +35,7 @@ LazyInitializationException은 [지연 로딩(LAZY)](/jpa/fetch-type.md)으로 �
 | Fetch Join / `@EntityGraph` | 필요한 연관을 트랜잭션 안에서 함께 조회 |
 | DTO로 변환 | 트랜잭션 안에서 필요한 데이터를 DTO에 담아 반환 |
 | 트랜잭션 범위 조정 | 연관 접근이 트랜잭션 안에서 일어나도록 |
-| (지양) OSIV | `Open Session In View`로 영속성 컨텍스트를 뷰까지 유지 — 커넥션 점유 등 부작용 |
+| (지양) OSIV | `Open Session In View`로 영속성 컨텍스트를 뷰까지 유지 - 커넥션 점유 등 부작용 |
 
 # 면접 단골 질문
 
@@ -45,7 +49,7 @@ LazyInitializationException은 [지연 로딩(LAZY)](/jpa/fetch-type.md)으로 �
 # 헷갈리는 점 / 함정
 
 - 근본 원인은 "LAZY가 나빠서"가 아니라 **영속성 컨텍스트 밖에서 초기화를 시도**해서다. EAGER로 바꾸는 건 N+1 등 더 큰 문제를 부르는 안티패턴.
-- OSIV로 막으면 당장 예외는 사라지지만 커넥션 점유 시간이 늘어난다 — 정석은 fetch join/DTO.
+- OSIV로 막으면 당장 예외는 사라지지만 커넥션 점유 시간이 늘어난다 - 정석은 fetch join/DTO.
 
 # 관련 개념
 
@@ -54,3 +58,7 @@ LazyInitializationException은 [지연 로딩(LAZY)](/jpa/fetch-type.md)으로 �
 - [트랜잭션 전파](/jpa/transaction-propagation.md)
 - [영속성 컨텍스트](/jpa/persistence-context.md)
 - [엔티티 생명주기](/jpa/entity-lifecycle.md)
+
+- [JPA 지연 로딩 프록시](/jpa/lazy-proxy.md)
+
+- [OSIV와 영속성 컨텍스트 수명](/jpa/osiv.md)

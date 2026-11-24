@@ -14,6 +14,10 @@ Flush는 [영속성 컨텍스트](/jpa/persistence-context.md)의 변경 내용(
 
 # 핵심 개념
 
+## 학습에서 확인한 구분
+
+flush는 변경의 DB 동기화이며 commit은 트랜잭션 확정이다. flush로 SQL이 실행된 뒤에도 rollback할 수 있다.
+
 - Flush는 **DB에 SQL을 보내는 것**이지, 트랜잭션을 커밋하는 것이 아니다 (커밋은 별개).
 - Flush가 일어나도 영속성 컨텍스트는 **비워지지 않는다** (1차 캐시 유지). 단지 변경분을 DB에 반영할 뿐이다.
 - 동작 순서: 더티 체킹으로 UPDATE 생성 → 쓰기 지연 저장소의 SQL을 DB에 전송.
@@ -56,3 +60,5 @@ List<Member> r = em.createQuery("select m from Member m", Member.class).getResul
 - [쓰기 지연](/jpa/write-behind.md)
 - [더티 체킹](/jpa/dirty-checking.md)
 - [영속성 컨텍스트](/jpa/persistence-context.md)
+
+- [JPA 벌크 연산](/jpa/bulk-operation.md)

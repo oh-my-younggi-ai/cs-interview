@@ -53,3 +53,5 @@ timestamp: 2026-06-18T11:00:00Z
 - [LazyInitializationException](/jpa/lazy-initialization-exception.md)
 - [Spring Data JPA](/jpa/spring-data-jpa.md)
 - [프로세스 vs 스레드](/operating-systems/process-vs-thread.md) — 동시성·데드락·커넥션 경합의 기반 개념
+
+- [Spring Transactional과 롤백](/jpa/spring-transactional.md)

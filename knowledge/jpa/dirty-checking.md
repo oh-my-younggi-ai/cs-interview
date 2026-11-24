@@ -1,7 +1,7 @@
 ---
 type: CS Concept
 title: 더티 체킹
-description: 영속 엔티티의 스냅샷과 현재 상태를 비교해 변경을 자동 감지·UPDATE.
+description: 영속 엔티티의 스냅샷과 현재 상태를 비교해 변경을 자동 감지, UPDATE.
 tags: [jpa, persistence-context, dirty-checking]
 difficulty: medium
 frequency: high
@@ -10,9 +10,13 @@ timestamp: 2026-06-18T10:00:00Z
 
 # 한 줄 정의
 
-더티 체킹(Dirty Checking, 변경 감지)은 [영속성 컨텍스트](/jpa/persistence-context.md)가 관리하는 엔티티의 **최초 스냅샷과 현재 상태를 비교**해 변경된 필드를 자동 감지하고, [flush](/jpa/flush.md) 시점에 UPDATE SQL을 자동 생성·실행하는 기능이다.
+더티 체킹(Dirty Checking, 변경 감지)은 [영속성 컨텍스트](/jpa/persistence-context.md)가 관리하는 엔티티의 **최초 스냅샷과 현재 상태를 비교**해 변경된 필드를 자동 감지하고, [flush](/jpa/flush.md) 시점에 UPDATE SQL을 자동 생성, 실행하는 기능이다.
 
 # 핵심 개념
+
+## 학습에서 확인한 구분
+
+일반적인 스냅샷 방식은 DB를 다시 조회해 비교하지 않고 컨텍스트의 스냅샷과 현재 객체를 비교한다. flush에서 비교했더라도 변경이 없으면 UPDATE가 생성되지 않는다.
 
 - 엔티티가 [영속 상태](/jpa/entity-lifecycle.md)가 될 때 JPA는 그 시점의 상태를 **스냅샷**으로 떠둔다.
 - flush 시점에 스냅샷 ↔ 현재 엔티티를 필드 단위로 비교한다.
@@ -50,3 +54,5 @@ m.setName("new");                      // 필드만 변경
 - [쓰기 지연](/jpa/write-behind.md)
 - [1차 캐시](/jpa/first-level-cache.md)
 - [JPA](/jpa/jpa.md)
+
+- [cascade와 orphanRemoval](/jpa/cascade-orphan-removal.md)
