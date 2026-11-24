@@ -54,3 +54,4 @@ timestamp: 2026-09-15T00:00:00Z
 # 관련 개념
 
 - [HTTP](/web/http.md)
+- [CDN과 Blob 저장소](/system-design/cdn-and-blob-store.md)

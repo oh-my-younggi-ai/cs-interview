@@ -34,3 +34,4 @@ timestamp: 2026-10-07T00:00:00Z
 - [공유 잠금과 배타 잠금](/database/database-locks.md)
 - [낙관적 잠금과 비관적 잠금](/database/optimistic-and-pessimistic-locking.md)
 - [교착 상태](/operating-systems/deadlock.md)
+- [재고 차감 전략 (조건부 UPDATE, 캐시 원자 연산, 예약 행 풀)](/system-design/inventory-decrement-strategies.md)

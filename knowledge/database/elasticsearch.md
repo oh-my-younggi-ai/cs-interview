@@ -35,3 +35,4 @@ Elasticsearch는 역색인과 분석을 활용하는 분산 검색 및 분석 �
 - [Elasticsearch text와 keyword](/database/text-and-keyword.md)
 - [전문 검색과 LIKE 비교](/database/full-text-vs-like.md)
 - [RDBMS와 NoSQL 선택](/database/rdbms-vs-nosql.md)
+- [Deep Dive와 병목 계산](/system-design/deep-dive-and-bottlenecks.md)

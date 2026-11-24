@@ -40,3 +40,4 @@ timestamp: 2026-10-07T00:00:00Z
 - [정규화와 1~3정규형](/database/normalization.md)
 - [JOIN과 ON, WHERE](/database/joins.md)
 - [MongoDB와 문서 모델](/database/mongodb.md)
+- [Core Entities](/system-design/core-entities.md)

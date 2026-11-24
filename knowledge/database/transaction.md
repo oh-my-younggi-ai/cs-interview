@@ -47,3 +47,6 @@ timestamp: 2026-10-07T00:00:00Z
 - [2단계 커밋](/database/two-phase-commit.md)
 - [DB 배치 처리와 트랜잭션 크기](/database/batch-processing.md)
 - [멱등성 키와 중복 요청 방지](/database/idempotency.md)
+- [일관성 모델 (최종, 인과, 순차, 선형화)](/system-design/consistency-models.md)
+- [Transactional Outbox 패턴](/system-design/transactional-outbox.md)
+- [Inbox와 소비자 중복 제거](/system-design/inbox-deduplication.md)

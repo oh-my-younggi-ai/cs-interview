@@ -38,6 +38,7 @@ timestamp: 2026-10-07T00:00:00Z
 - [Redis의 자료구조와 실행 모델](/database/redis.md)
 - [Redis의 RDB와 AOF](/database/redis-persistence.md)
 - [캐시 TTL과 일관성, 동시 만료](/database/cache-consistency.md)
+- [설계 평가와 단일 장애점](/system-design/design-evaluation.md)
 
 # Citations
 

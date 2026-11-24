@@ -35,3 +35,6 @@ timestamp: 2026-10-07T00:00:00Z
 - [복제와 복제 지연](/database/replication.md)
 - [RDBMS와 NoSQL 선택](/database/rdbms-vs-nosql.md)
 - [2단계 커밋](/database/two-phase-commit.md)
+- [Deep Dive와 병목 계산](/system-design/deep-dive-and-bottlenecks.md)
+- [샤디드 카운터](/system-design/sharded-counter.md)
+- [메트릭 모니터링 시스템 설계 사례](/system-design/case-metric-monitoring.md)

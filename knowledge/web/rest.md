@@ -50,3 +50,4 @@ timestamp: 2026-09-21T00:00:00Z
 
 - [HTTP](/web/http.md)
 - [URI](/web/uri.md)
+- [설계에서의 API 정의](/system-design/system-design-api.md)

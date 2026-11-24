@@ -34,6 +34,7 @@ Redis는 메모리 중심 Key-Value 저장소로 여러 자료구조와 캐시, 
 - [Redis의 RDB와 AOF](/database/redis-persistence.md)
 - [캐시 TTL과 일관성, 동시 만료](/database/cache-consistency.md)
 - [Redis와 Memcached 비교](/database/redis-vs-memcached.md)
+- [재고 차감 전략 (조건부 UPDATE, 캐시 원자 연산, 예약 행 풀)](/system-design/inventory-decrement-strategies.md)
 
 # Citations
 

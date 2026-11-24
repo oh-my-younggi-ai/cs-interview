@@ -35,3 +35,4 @@ timestamp: 2026-10-07T00:00:00Z
 - [트랜잭션과 ACID](/database/transaction.md)
 - [파티셔닝, 샤딩과 확장](/database/partitioning-and-sharding.md)
 - [CAP와 PACELC](/database/cap-and-pacelc.md)
+- [Transactional Outbox 패턴](/system-design/transactional-outbox.md)

@@ -33,3 +33,8 @@ timestamp: 2026-10-07T00:00:00Z
 - [CAP와 PACELC](/database/cap-and-pacelc.md)
 - [복제와 복제 지연](/database/replication.md)
 - [캐시 TTL과 일관성, 동시 만료](/database/cache-consistency.md)
+- [비기능 요구사항](/system-design/non-functional-requirements.md)
+- [일관성 모델 (최종, 인과, 순차, 선형화)](/system-design/consistency-models.md)
+- [메시지 큐와 전달 보장](/system-design/message-queue-delivery.md)
+- [Pub/Sub과 소비자 그룹](/system-design/pub-sub-and-consumer-groups.md)
+- [Transactional Outbox 패턴](/system-design/transactional-outbox.md)

@@ -38,5 +38,6 @@ timestamp: 2026-10-07T00:00:00Z
 - [공유 잠금과 배타 잠금](/database/database-locks.md)
 - [읽기 이상과 갱신 손실](/database/concurrency-anomalies.md)
 - [트랜잭션 교착 상태](/database/transaction-deadlock.md)
-
 - [JPA 낙관적 락과 비관적 락](/jpa/jpa-locking.md)
+- [재고 차감 전략 (조건부 UPDATE, 캐시 원자 연산, 예약 행 풀)](/system-design/inventory-decrement-strategies.md)
+- [리스와 펜싱 토큰](/system-design/lease-and-fencing-token.md)

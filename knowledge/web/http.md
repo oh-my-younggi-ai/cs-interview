@@ -106,3 +106,4 @@ Content-Type: application/json
 - [CORS](/web/cors.md)
 - [REST와 HATEOAS](/web/rest.md)
 - [HTTP 1.0, 1.1, 2](/web/http-versions.md)
+- [서버 푸시: 폴링, 롱폴링, 웹소켓, 모바일 푸시](/system-design/server-push.md)

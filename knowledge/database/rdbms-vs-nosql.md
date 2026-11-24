@@ -43,3 +43,4 @@ timestamp: 2026-10-07T00:00:00Z
 - [Redis의 자료구조와 실행 모델](/database/redis.md)
 - [MongoDB와 문서 모델](/database/mongodb.md)
 - [Elasticsearch와 역색인](/database/elasticsearch.md)
+- [Deep Dive와 병목 계산](/system-design/deep-dive-and-bottlenecks.md)

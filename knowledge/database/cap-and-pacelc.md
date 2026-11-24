@@ -36,3 +36,5 @@ CAP는 네트워크 분할 시 선형화 가능성과 가용성의 동시 보장
 - [최종적 일관성](/database/eventual-consistency.md)
 - [트랜잭션과 ACID](/database/transaction.md)
 - [2단계 커밋](/database/two-phase-commit.md)
+- [비기능 요구사항](/system-design/non-functional-requirements.md)
+- [일관성 모델 (최종, 인과, 순차, 선형화)](/system-design/consistency-models.md)

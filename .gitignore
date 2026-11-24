@@ -6,3 +6,6 @@ records/
 
 # eval 워크스페이스 (원시 산출물)
 *-workspace/
+
+# 외부 교육 자료 원문 (로컬 전용)
+sources/

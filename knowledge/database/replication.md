@@ -35,3 +35,6 @@ timestamp: 2026-10-07T00:00:00Z
 - [파티셔닝, 샤딩과 확장](/database/partitioning-and-sharding.md)
 - [최종적 일관성](/database/eventual-consistency.md)
 - [CAP와 PACELC](/database/cap-and-pacelc.md)
+- [직렬 가용성 곱과 다운타임 환산](/system-design/serial-availability.md)
+- [일관성 모델 (최종, 인과, 순차, 선형화)](/system-design/consistency-models.md)
+- [2중화와 공통 원인 장애](/system-design/redundancy-and-common-cause-failure.md)

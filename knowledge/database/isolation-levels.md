@@ -44,6 +44,7 @@ timestamp: 2026-10-07T00:00:00Z
 - [넥스트 키 잠금](/database/next-key-lock.md)
 - [공유 잠금과 배타 잠금](/database/database-locks.md)
 - [트랜잭션과 ACID](/database/transaction.md)
+- [재고 차감 전략 (조건부 UPDATE, 캐시 원자 연산, 예약 행 풀)](/system-design/inventory-decrement-strategies.md)
 
 # Citations
 

@@ -42,6 +42,7 @@ timestamp: 2026-10-07T00:00:00Z
 - [낙관적 잠금과 비관적 잠금](/database/optimistic-and-pessimistic-locking.md)
 - [트랜잭션 교착 상태](/database/transaction-deadlock.md)
 - [격리 수준과 InnoDB 구현](/database/isolation-levels.md)
+- [분산 태스크 스케줄러](/system-design/distributed-task-scheduler.md)
 
 # Citations
 

@@ -36,3 +36,6 @@ TTL은 캐시를 만료시키며 원본 변경과 캐시 장애에 대한 별도
 - [최종적 일관성](/database/eventual-consistency.md)
 - [반정규화](/database/denormalization.md)
 - [Redis와 Memcached 비교](/database/redis-vs-memcached.md)
+- [CDN과 Blob 저장소](/system-design/cdn-and-blob-store.md)
+- [재고 차감 전략 (조건부 UPDATE, 캐시 원자 연산, 예약 행 풀)](/system-design/inventory-decrement-strategies.md)
+- [사례 - 온라인 쇼핑몰 재고 관리](/system-design/case-inventory-reservation.md)
