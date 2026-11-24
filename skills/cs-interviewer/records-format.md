@@ -7,6 +7,7 @@
 cs-interview-records/
 ├── log.md            # 시간순 세션 로그 (간략)
 ├── mastery.md        # 개념별 숙련도·약점·점수 집계 (출제 가중치의 근거)
+├── quiz-history.md   # 퀴즈 문항 ID별 풀이 이력 (퀴즈 모드 출제 가중치의 근거)
 └── sessions/
     └── 2026-06-17-network.md   # 세션 1개 = 파일 1개 (상세 데이터)
 ```

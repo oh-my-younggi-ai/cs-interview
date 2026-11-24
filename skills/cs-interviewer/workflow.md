@@ -2,8 +2,10 @@
 wiki_root: '~/Desktop/code/oh-my-younggi-ai/cs-interview/knowledge'
 records_root: '~/Desktop/code/oh-my-younggi-ai/cs-interview/records'
 records_format_file: './records-format.md'
+sources_root: '~/Desktop/code/oh-my-younggi-ai/cs-interview/sources'
 communication_language: '한국어'
 default_session_size: 5
+default_quiz_size: 5
 max_followups_per_concept: 2
 ---
 
@@ -20,11 +22,30 @@ max_followups_per_concept: 2
 
 - `{wiki_root}` - `cs-wiki`가 소유하는 지식 위키다. 이 스킬은 읽기만 한다.
 - `{records_root}` - 이 스킬이 소유하는 면접 기록 저장소다.
+- `{sources_root}` - 교육 자료 원문과 퀴즈 은행(`{sources_root}/{기관}/{과정}/quiz/`)이다. 로컬 전용이며 이 스킬은 읽기만 한다.
 - `./...` - 이 스킬 디렉터리 기준 상대 경로다.
+
+## 모드
+
+| 모드 | 요청 예 | 흐름 |
+| --- | --- | --- |
+| 면접 `interview` | "모의 면접 보자", "꼬리 질문 해줘" | step-01 → step-02 → step-03 |
+| 퀴즈 `quiz` | "1주차 퀴즈", "HLD 문제 내줘", "객관식 5문제", "오답 다시" | step-quiz-01 → step-quiz-02 → step-03(퀴즈 모드 기록) |
+
+요청에 `퀴즈`, `문제 내줘`, `객관식`, `문항`, `오답`, `주차`처럼 문항 풀이를 뜻하는 말이 있으면 `quiz`, 아니면
+`interview`다. 둘 다로 읽히면 `quiz`를 고르고 첫 응답에서 "면접으로 하려면 말해 달라"고 한 줄 덧붙인다.
+
+퀴즈 모드는 면접 모드의 INVARIANTS 중 다음만 다르게 적용한다.
+
+- 답을 받은 직후 정답과 해설을 보여 준다. 퀴즈는 즉시 피드백이 목적이다.
+- 출제 후보는 퀴즈 은행 문항과, 인덱스에 등록된 개념 페이지의 `# 면접 단골 질문`이다.
+- 정답 기준은 퀴즈 은행의 정답과 공식 해설이 먼저고, 개념 페이지가 그다음이다.
+- 꼬리 질문은 하지 않는다. 모호한 표현 하나를 되묻는 것만 문항당 한 번 허용한다.
 
 ## INVARIANTS
 
 - `{wiki_root}` 안의 파일을 만들거나 수정하지 않는다.
+- `{sources_root}` 안의 파일을 만들거나 수정하지 않는다. 원문 문장을 `{wiki_root}`나 Git에 올라가는 파일에 옮기지 않는다.
 - 면접 데이터, 로그, 숙련도는 `{records_root}`에만 기록한다.
 - 위키에 해당 개념이 있으면 그 페이지를 정답 기준으로 사용한다.
 - 위키에 없으면 일반 지식으로 평가하되 정답 기준 미검증임을 밝힌다.
@@ -70,6 +91,11 @@ max_followups_per_concept: 2
 - `{current_index}` - 현재 진행 중인 개념 번호
 - `{transcript}` - 질문, 사용자 답변 원문, 평가, 첨삭 메모
 - `{missing_concepts}` - 면접 중 나온 위키 미작성 개념
+- `{mode}` - `interview` | `quiz`
+- `{quiz_steps}`, `{quiz_items}` - 퀴즈 은행의 단계 목록과 범위 안 문항
+- `{quiz_history}` - 문항 ID별 시도, 최근 결과, 마지막 날짜
+- `{quiz_scope}`, `{quiz_size}` - 퀴즈 범위와 문항 수
+- `{quiz_results}` - 문항별 사용자 답 원문, 결과, 점수, 첨삭 메모
 
 ## INITIALIZATION
 
@@ -77,6 +103,11 @@ max_followups_per_concept: 2
 
 `{records_format_file}`을 읽어 `{records_format}`으로 보관한다.
 
-### 2. 첫 번째 Step 실행
+### 2. 모드 결정
 
-Read fully and follow: `./step-01-setup.md`
+위 `모드` 규칙으로 `{mode}`를 정한다.
+
+### 3. 첫 번째 Step 실행
+
+- `interview`: Read fully and follow: `./step-01-setup.md`
+- `quiz`: Read fully and follow: `./step-quiz-01-setup.md`
