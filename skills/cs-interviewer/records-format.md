@@ -121,3 +121,39 @@ append-only, 최신이 위. 한 세션당 한 줄. 상세는 sessions/ 파일로
 ## 2026-06-15
 * **세션**: operating-systems (3개념, 종합: 보통 68/100). → [상세](sessions/2026-06-15-operating-systems.md)
 ```
+
+
+## 4. 아침 복습 기록
+
+아침 복습 모드(`step-morning-*`)가 쓰는 파일. 기록 승인 없이 세션 끝에 자동으로 갱신한다.
+
+### review-schedule.md — 간격 반복 일정
+
+```markdown
+# 복습 일정 (Review Schedule)
+
+| concept | 분야 | 큰 토픽 | 단계 | 다음 복습 | 최근 결과 | 마지막 | 최근 질문 |
+|---------|------|--------|------|----------|----------|--------|----------|
+| network/tcp | network | 전송 계층 | 0 | 2026-12-12 | 모름 | 2026-12-11 | TCP가 순서를 보장하는 방법은? |
+```
+
+- `단계`: 0~4. 간격은 각각 1, 3, 7, 14, 30일.
+- `최근 결과`: `바로 앎` | `힌트 보고 앎` | `모름`.
+- `다음 복습`이 일요일이면 월요일로 민다.
+
+### morning-log.md — 출제 이력 (분야 다양성의 근거)
+
+append-only, 최신이 위. 하루 한 줄.
+
+```markdown
+# 아침 복습 로그
+
+* 2026-12-11 · database/isolation-level(모름), operating-systems/deadlock(힌트 보고 앎), network/tcp(바로 앎), jpa/fetch-type(모름), system-design/serial-availability[가용성과 결함 허용](힌트 보고 앎) → [상세](sessions/2026-12-11-morning.md)
+```
+
+- 시스템 설계 항목에는 큰 토픽을 `[...]`로 붙인다. 다음 날 같은 큰 토픽을 피하는 근거다.
+
+### sessions/YYYY-MM-DD-morning.md
+
+문제마다 질문, 사용자 답 원문(힌트 뒤 답과 "내 말로 말하기" 답 포함, 요약 금지), 결과, 고쳐 준 메모를 남긴다.
+형식은 1절의 대화 기록 블록을 따르고 점수 대신 결과를 쓴다.

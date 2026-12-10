@@ -24,6 +24,9 @@ max_followups_per_concept: 2
 - `{records_root}` - 이 스킬이 소유하는 면접 기록 저장소다.
 - `{sources_root}` - 교육 자료 원문과 퀴즈 은행(`{sources_root}/{기관}/{과정}/quiz/`)이다. 로컬 전용이며 이 스킬은 읽기만 한다.
 - `./...` - 이 스킬 디렉터리 기준 상대 경로다.
+- 위 경로가 없는 환경(클라우드 예약 작업 등)에서는 이렇게 찾는다. `{wiki_root}`는 이 스킬이 들어 있는
+  `cs-interview` 저장소 루트의 `knowledge/`, `{records_root}`는 함께 받은 `cs-interview-records` 저장소의 루트다.
+  `{records_root}`를 찾지 못하면 기록이 필요한 모드에서 한 줄로 알리고 기록 없이 진행한다.
 
 ## 모드
 
@@ -31,8 +34,9 @@ max_followups_per_concept: 2
 | --- | --- | --- |
 | 면접 `interview` | "모의 면접 보자", "꼬리 질문 해줘" | step-01 → step-02 → step-03 |
 | 퀴즈 `quiz` | "1주차 퀴즈", "HLD 문제 내줘", "객관식 5문제", "오답 다시" | step-quiz-01 → step-quiz-02 → step-03(퀴즈 모드 기록) |
+| 아침 복습 `morning` | "아침 복습", 예약 작업의 아침 퀴즈 요청 | step-morning-01 → step-morning-02(자동 기록) |
 
-요청에 `퀴즈`, `문제 내줘`, `객관식`, `문항`, `오답`, `주차`처럼 문항 풀이를 뜻하는 말이 있으면 `quiz`, 아니면
+요청에 `아침 복습`이 있으면 `morning`이다. 그 밖에 요청에 `퀴즈`, `문제 내줘`, `객관식`, `문항`, `오답`, `주차`처럼 문항 풀이를 뜻하는 말이 있으면 `quiz`, 아니면
 `interview`다. 둘 다로 읽히면 `quiz`를 고르고 첫 응답에서 "면접으로 하려면 말해 달라"고 한 줄 덧붙인다.
 
 퀴즈 모드는 면접 모드의 INVARIANTS 중 다음만 다르게 적용한다.
@@ -91,7 +95,8 @@ max_followups_per_concept: 2
 - `{current_index}` - 현재 진행 중인 개념 번호
 - `{transcript}` - 질문, 사용자 답변 원문, 평가, 첨삭 메모
 - `{missing_concepts}` - 면접 중 나온 위키 미작성 개념
-- `{mode}` - `interview` | `quiz`
+- `{mode}` - `interview` | `quiz` | `morning`
+- `{today}`, `{review}`, `{morning_results}`, `{hint_level}` - 아침 복습 모드의 날짜, 복습 일정, 결과, 힌트 단계
 - `{quiz_steps}`, `{quiz_items}` - 퀴즈 은행의 단계 목록과 범위 안 문항
 - `{quiz_history}` - 문항 ID별 시도, 최근 결과, 마지막 날짜
 - `{quiz_scope}`, `{quiz_size}` - 퀴즈 범위와 문항 수
@@ -111,3 +116,4 @@ max_followups_per_concept: 2
 
 - `interview`: Read fully and follow: `./step-01-setup.md`
 - `quiz`: Read fully and follow: `./step-quiz-01-setup.md`
+- `morning`: Read fully and follow: `./step-morning-01-setup.md`
